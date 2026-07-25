@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(90deg,#657eea,#764ba2);
+        }
+
+        .container{
+            padding:0 !important;
+        }
+
+        .card{
+            border:none;
+            border-radius:20px;
+            background:#ececec;
+            padding:12px;
+            width:360px;
+            box-shadow:0 15px 35px rgba(0,0,0,.25);
+        }
+       
+        .calc-div{
+            height:120px;
+            width:300px;
+            border-radius:16px;
+            background:#1f2038;
+            color:white;
+            padding:10px 15px;
+            overflow:hidden;
+        }
+
+        .inputString{
+            text-align:right;
+            font-size:18px;
+            color:white;
+            height:25px;
+            line-height:25px;
+        }
+
+        .expressionString{
+            text-align:right;
+            font-size:16px;
+            color:#c7cedb;
+            height:25px;
+            line-height:25px;
+        }
+
+        .valueString{
+           text-align:right;
+           font-size:24px;
+           font-weight:bold;
+           color:white;
+           height:40px;
+           line-height:40px;
+        }
+
+        .btn-x{
+            width:62px;
+            height:62px;
+            border:none !important;
+            border-radius:14px !important;
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .row{
+            --bs-gutter-x: 6px !important;
+        }
+
+        .d-flex{
+            padding:4px !important;
+        }
+
+        .btn-light{
+            background:#d9d9dc !important;
+            color:black !important;
+        }
+
+        button[data-event_key="NumLock"]{
+            background:#6f8796 !important;
+            color:white !important;
+            font-size:13px;
+        }
+
+        button[data-event_key="/"],
+        button[data-event_key="*"],
+        button[data-event_key="-"],
+        button[data-event_key="+"]{
+            background:#f79a05 !important;
+            color:white !important;
+        }
+
+        button[data-event_key="="]{
+            background:#4caf50 !important;
+            color:white !important;
+        }
+
+        button[data-event_key="Delete"]{
+            background:#ff4438 !important;
+            color:white !important;
+        }
+
+        button[data-event_key="0"]{
+            width:130px !important;
+        }
+
+        .btn-x:hover{
+            transform:scale(.97);
+            transition:.2s;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="d-flex justify-content-center align-items-center">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+
+            <div class="card">
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+                        <div class="col-12 calc-div">
+                            <div id="number_div" class="inputString">0</div>
+                            <div id="expression" class="expressionString"></div>
+                            <div id="val_div" class="valueString"></div>
+                        </div>
+
+                        <input type="hidden" id="savedExpression">
+                    </div>
+                </div>
+
+                <!-- Row 1 -->
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="NumLock">
+                                Num Lock
+                            </button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="Delete">
+                                CE
+                            </button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="Delete">
+                                Del
+                            </button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="/">
+                                ÷
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="7">7</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="8">8</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="9">9</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="*">×</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="4">4</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="5">5</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="6">6</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="-">−</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="1">1</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="2">2</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="3">3</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button" class="btn btn-light btn-x"
+                                    data-event_key="+">+</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="row">
+
+                        <div class="col-6">
+                            <button type="button"
+                                    class="btn btn-light btn-x"
+                                    style="width:130px"
+                                    data-event_key="0">
+                                0
+                            </button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button"
+                                    class="btn btn-light btn-x"
+                                    data-event_key=".">
+                                .
+                            </button>
+                        </div>
+
+                        <div class="col-3">
+                            <button type="button"
+                                    class="btn btn-light btn-x"
+                                    data-event_key="=">
+                                =
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+
+<script>
+
+$(document).on('keypress',function(e){
+
+    $('button[data-event_key="'+e.key+'"]').addClass('active');
+
+    if((e.keyCode>=48 && e.keyCode<=57) ||
+       (e.keyCode>=96 && e.keyCode<=105)){
+
+        appendNumber(e.key);
+    }
+    else{
+
+        if(e.key=='+' || e.key=='-' ||
+           e.key=='*' || e.key=='/'){
+
+            generateExpression(e.key);
+        }
+        else if(e.key=='='){
+            evaluateExpression();
+        }
+    }
+});
+
+$(document).on('keyup',function(e){
+    $('button[data-event_key="'+e.key+'"]').removeClass('active');
+});
+
+$('.btn-x').on('click',function(){
+
+    var key=$(this).data('event_key');
+
+    if(key!='+' &&
+       key!='-' &&
+       key!='*' &&
+       key!='/' &&
+       key!='.' &&
+       key!='=' &&
+       key!='NumLock' &&
+       key!='Delete'){
+
+        appendNumber(key);
+    }
+    else{
+
+        if(key=='+' ||
+           key=='-' ||
+           key=='*' ||
+           key=='/'){
+
+            generateExpression(key);
+        }
+        else if(key=='='){
+            evaluateExpression();
+        }
+        else if(key=='Delete'){
+            clearCalc();
+        }
+    }
+});
+
+function appendNumber(number){
+
+    var existingNumber=$('#number_div').html();
+
+    var outputString='';
+
+    if(existingNumber!='' &&
+       existingNumber!=null &&
+       existingNumber!=undefined){
+
+        if(existingNumber==0){
+            outputString=number;
+        }
+        else{
+            outputString=existingNumber+number;
+        }
+    }
+    else{
+        outputString=number;
+    }
+
+    $('#number_div').html(outputString);
+}
+
+function generateExpression(operator){
+
+    var existingNumber=$('#number_div').html();
+
+    var expression='';
+
+    var savedExpression=$('#savedExpression').val();
+
+    if(savedExpression=='' ||
+       savedExpression==null ||
+       savedExpression==undefined){
+
+        expression=parseInt(existingNumber)+operator;
+    }
+    else{
+        expression=savedExpression+existingNumber+operator;
+    }
+
+    $("#number_div").html("");
+    $("#savedExpression").val(expression);
+    $("#expression").html(expression);
+}
+
+function evaluateExpression(){
+
+    var result='';
+
+    var expression=$("#savedExpression").val();
+
+    var existingNumber=$("#number_div").html();
+
+    if(existingNumber!='' ||
+       existingNumber!=null ||
+       existingNumber!=undefined){
+
+        expression=expression+parseInt(existingNumber);
+        $("#expression").html(expression);
+    }
+
+    result=eval(expression);
+
+    $("#savedExpression").val("");
+    $("#number_div").html(result);
+    $("#val_div").html(result);
+}
+
+function clearCalc(){
+
+    $("#number_div").html("");
+    $("#savedExpression").val("");
+    $("#expression").html("");
+    $("#val_div").html("");
+}
+
+</script>
+
+</body>
+</html>
